@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101a30">
+<title>Until We Meet Again ❤️</title>
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:22px;
+font-family:Georgia,"Times New Roman",serif;color:#fff;
+background:radial-gradient(ellipse at 50% 15%,#34486b 0,#182743 42%,#090f1d 100%)}
+.card{width:min(100%,560px);text-align:center;padding:34px 24px 30px;border:1px solid #c9a96b88;
+border-radius:28px;background:linear-gradient(155deg,#1a2b49ed,#0c1528f5);
+box-shadow:0 24px 80px #0009,inset 0 0 35px #d5b46a12;position:relative;overflow:hidden}
+.card:before{content:"";position:absolute;inset:12px;border:1px solid #c9a96b44;border-radius:20px;pointer-events:none}
+.eyebrow{font:600 12px/1.4 system-ui,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#e8c987}
+h1{font-size:clamp(30px,7vw,46px);font-weight:normal;margin:13px 0 8px}
+.sub{font:14px system-ui,sans-serif;color:#c6d0e0;margin:0 0 25px}
+.clock{width:min(68vw,250px);aspect-ratio:1;margin:0 auto 26px;border-radius:50%;display:grid;place-items:center;
+border:5px double #d9b66e;position:relative;
+background:radial-gradient(circle,#1b3152 0,#10213d 62%,#0b162b 63%,#142643 100%);
+box-shadow:0 0 0 8px #d9b66e18,0 0 45px #d9b66e22,inset 0 0 28px #0009}
+.clock:before{content:"";position:absolute;inset:12px;border:1px solid #d9b66e66;border-radius:50%}
+.tick{position:absolute;inset:0;border-radius:50%;font:12px Georgia,serif;color:#e8c987}
+.tick span{position:absolute;left:50%;top:9px;transform:translateX(-50%)}
+.tick span:nth-child(2){top:50%;right:9px;left:auto;transform:translateY(-50%)}
+.tick span:nth-child(3){top:auto;bottom:9px}
+.tick span:nth-child(4){top:50%;left:9px;transform:translateY(-50%)}
+.center{position:relative;z-index:1}
+.heart{font-size:25px;color:#f2cf8c;margin-bottom:7px}
+.time{font:700 clamp(30px,8vw,43px)/1.1 system-ui,sans-serif;letter-spacing:.035em;font-variant-numeric:tabular-nums;color:#ffe0a0}
+.units{display:flex;justify-content:center;gap:clamp(10px,4vw,22px);margin-top:9px;font:10px system-ui,sans-serif;letter-spacing:.13em;color:#bdc9da}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:0 auto 22px;max-width:430px}
+.unit{padding:13px 4px 11px;border:1px solid #d9b66e55;border-radius:13px;background:#ffffff08}
+.num{font:700 clamp(23px,6vw,31px)/1.1 system-ui,sans-serif;color:#ffe0a0;font-variant-numeric:tabular-nums}
+.label{font:10px system-ui,sans-serif;letter-spacing:.12em;color:#c4cede;margin-top:6px}
+.meet{font:15px system-ui,sans-serif;color:#f5dfb4;margin:10px 0 8px}
+.message{font-style:italic;color:#d5ddec;font-size:16px;margin:15px 0 0}
+.foot{font:11px system-ui,sans-serif;color:#91a0b7;margin-top:23px}
+@media(max-width:360px){.card{padding:28px 16px}.grid{gap:5px}.unit{padding:11px 2px}}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="eyebrow">Counting the moments ❤️</div>
+  <h1>Until We Meet Again</h1>
+  <p class="sub">A little closer with every passing second</p>
+  <div class="clock" aria-hidden="true">
+    <div class="tick"><span>12</span><span>3</span><span>6</span><span>9</span></div>
+    <div class="center"><div class="heart">♥</div><div style="font:12px system-ui,sans-serif;letter-spacing:.15em;color:#d7c49d">TIME LEFT</div></div>
+  </div>
+  <section class="grid" aria-live="off">
+    <div class="unit"><div class="num" id="days">--</div><div class="label">DAYS</div></div>
+    <div class="unit"><div class="num" id="hours">--</div><div class="label">HOURS</div></div>
+    <div class="unit"><div class="num" id="minutes">--</div><div class="label">MINUTES</div></div>
+    <div class="unit"><div class="num" id="seconds">--</div><div class="label">SECONDS</div></div>
+  </section>
+  <div class="meet">Our moment: Thursday, 31 December 2026 · 8:00 PM</div>
+  <p class="message" id="message">Every second brings us closer. ❤️</p>
+  <div class="foot">Countdown set to Sydney time · Australia/Sydney</div>
+</main>
+<script>
+const target = new Date("2026-12-31T20:00:00+11:00").getTime();
+const pad = n => String(n).padStart(2,"0");
+function update(){
+  let left = target - Date.now();
+  if(left <= 0){
+    document.getElementById("days").textContent="00";
+    document.getElementById("hours").textContent="00";
+    document.getElementById("minutes").textContent="00";
+    document.getElementById("seconds").textContent="00";
+    document.getElementById("message").textContent="It's time to meet! ❤️";
+    return;
+  }
+  const total = Math.floor(left/1000);
+  document.getElementById("days").textContent=String(Math.floor(total/86400));
+  document.getElementById("hours").textContent=pad(Math.floor(total%86400/3600));
+  document.getElementById("minutes").textContent=pad(Math.floor(total%3600/60));
+  document.getElementById("seconds").textContent=pad(total%60);
+}
+update(); setInterval(update,1000);
+</script>
+</body>
+</html>
